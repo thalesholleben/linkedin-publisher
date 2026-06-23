@@ -1,37 +1,39 @@
 # AGENTS.md
 
-Guia operacional para qualquer agente de código trabalhar neste repositório. Curto e estável.
+Operational guide for any coding agent working in this repository. Short and stable.
 
-## O que é
+## What it is
 
-CLI em Python que publica e deleta posts no LinkedIn (perfil pessoal) via Posts API (`202506`)
-e Images API. Um único script (`post.py`) com subcomandos, mais um utilitário de OAuth (`auth.py`).
+A Python CLI that creates and deletes posts on LinkedIn (personal profile) through the Posts API
+(`202506`) and Images API. A single script (`post.py`) with subcommands, plus an OAuth helper
+(`auth.py`).
 
-## Estrutura
+## Layout
 
-- `post.py`: entrypoint. Subcomandos `create-post`, `delete-post`. Com `--image` faz upload da imagem e anexa ao post.
-- `auth.py`: OAuth 2.0 3-legged, grava `LINKEDIN_ACCESS_TOKEN` e `LINKEDIN_PERSON_URN` no `.env`.
-- `.env.example`: modelo de credenciais (client id/secret, token, person URN). Copiar para `.env` e preencher. O `.env` real nunca é commitado.
-- `tom-voz.md`: diretrizes de tom de voz para redigir os posts.
-- `SKILL.md`: manifesto da skill (uso por agentes).
-- `requirements.txt`: dependência (`requests`).
+- `post.py`: entrypoint. Subcommands `create-post`, `delete-post`. With `--image` it uploads the image and attaches it to the post.
+- `auth.py`: OAuth 2.0 3-legged, writes `LINKEDIN_ACCESS_TOKEN` and `LINKEDIN_PERSON_URN` to `.env`.
+- `.env.example`: credentials template (client id/secret, token, person URN). Copy to `.env` and fill in. The real `.env` is never committed.
+- `voice.md`: tone of voice guidelines for writing posts.
+- `SKILL.md`: skill manifest (use by agents).
+- `requirements.txt`: dependency (`requests`).
 
-## Setup e execução
+## Setup and run
 
 ```
 pip install -r requirements.txt
-cp .env.example .env   # preencher credenciais
+cp .env.example .env   # fill in credentials
 python post.py create-post --text "..."
 ```
 
-## Regras (não quebrar)
+## Rules (do not break)
 
-- Nunca commitar `.env`, tokens, secrets ou refresh tokens. Só `.env.example` com placeholders.
-- Não imprimir o conteúdo do `.env` em logs nem em saídas.
-- Texto dos posts segue `tom-voz.md`: sem travessão, no máximo 1 emoji por publicação.
-- Não adicionar dependências pesadas; o projeto usa só `requests`.
+- Never commit `.env`, tokens, secrets or refresh tokens. Only `.env.example` with placeholders.
+- Do not print the contents of `.env` in logs or output.
+- Post text follows `voice.md`: no em dashes, at most 1 emoji per post.
+- Do not add heavy dependencies; the project uses only `requests`.
+- User-facing strings and comments in `post.py`/`auth.py` are in Portuguese by design; keep them in Portuguese unless asked otherwise.
 
-## Validação
+## Validation
 
-- `python -m py_compile post.py auth.py` para checar sintaxe.
-- Testar com uma conta de teste antes de publicar de verdade.
+- `python -m py_compile post.py auth.py` to check syntax.
+- Test with a test account before publishing for real.

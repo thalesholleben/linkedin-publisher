@@ -1,3 +1,3 @@
-Testando a publicação automática no LinkedIn via API.
+Testing automatic publishing to LinkedIn via the API.
 
-Texto em primeira pessoa, com tom natural e profissional, um acento e um único emoji pra validar o fluxo ponta a ponta 🙌
+A first-person message with a natural, professional tone and a single emoji to validate the end-to-end flow 🙌

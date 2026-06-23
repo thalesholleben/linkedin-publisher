@@ -1,65 +1,64 @@
 ---
 name: linkedin-publisher
-description: Publica e deleta posts no LinkedIn (perfil pessoal) via Posts API 202506 + Images API, com texto ou imagem local. Use quando o usuário pedir para postar, publicar ou apagar uma publicação no LinkedIn. Inclui auth.py para renovar o token OAuth.
+description: Create and delete posts on LinkedIn (personal profile) through the Posts API 202506 + Images API, with text or a local image. Use when the user asks to post, publish or delete a LinkedIn post. Includes auth.py to refresh the OAuth token.
 ---
 
 # LinkedIn Publisher
 
-Skill para publicar no LinkedIn (perfil pessoal) via Posts API oficial usando o `post.py`
-desta pasta. Credenciais OAuth 2.0 no `.env` ao lado dos scripts (copie o `.env.example` para
-`.env` e preencha). Detalhes no [README.md](README.md).
+Skill to publish on LinkedIn (personal profile) through the official Posts API using the
+`post.py` in this folder. OAuth 2.0 credentials live in `.env` next to the scripts (copy
+`.env.example` to `.env` and fill it in). Details in the [README.md](README.md).
 
-## Tom de voz (IMPORTANTE)
+## Tone of voice (IMPORTANT)
 
-Antes de escrever qualquer post, leia o [tom-voz.md](tom-voz.md) desta pasta e siga aquelas
-diretrizes. No LinkedIn use um registro um pouco mais profissional: caloroso, didático,
-otimista, sem corporativês e sem travessão. Confirme o texto final com a pessoa dona da conta
-antes de publicar.
+Before writing any post, read [voice.md](voice.md) in this folder and follow those guidelines.
+On LinkedIn use a slightly more professional register: warm, clear, optimistic, no corporate
+jargon and no em dashes. Confirm the final text with the account owner before publishing.
 
-**Regra de emoji:** no máximo **1 emoji por publicação**. Nunca usar 2 ou mais emojis na
-mesma publicação (vale o post inteiro, não por linha).
+**Emoji rule:** at most **1 emoji per post**. Never use 2 or more emojis in the same post
+(counts for the whole post, not per line).
 
-## Pré-requisito (uma vez)
+## Prerequisite (one time)
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-Copie o `.env.example` para `.env` e preencha. Com um token válido (~60 dias) no `.env`, basta
-usar o `post.py` direto. Se expirar, rode `python auth.py`.
+Copy `.env.example` to `.env` and fill it in. With a valid token (~60 days) in `.env`, just use
+`post.py` directly. If it expires, run `python auth.py`.
 
-## Publicar texto
+## Publish text
 
-Com emoji/caracteres especiais, passe o texto por arquivo (nunca escape de shell tipo
-`$'\U0001f4aa'`, que sai quebrado):
+With emoji/special characters, pass the text from a file (never a shell escape like
+`$'\U0001f4aa'`, which comes out broken):
 
 ```powershell
 python post.py create-post --text "$(cat post.txt)"
 ```
 
-Sem emoji, pode passar inline:
+Without emoji, you can pass it inline:
 
 ```powershell
-python post.py create-post --text "Meu post com acento: ção, é, ã"
+python post.py create-post --text "My post with accents: ção, é, ã"
 ```
 
-Limite: 3000 caracteres. O script auto-decodifica escapes literais e, se a API recusar,
-republica sem emoji automaticamente.
+Limit: 3000 characters. The script auto-decodes literal escapes and, if the API rejects it,
+republishes without emoji automatically.
 
-## Publicar com imagem (arquivo local)
+## Publish with an image (local file)
 
 ```powershell
-python post.py create-post --text "Olha esse gráfico" --image grafico.png
+python post.py create-post --text "Check out this chart" --image chart.png
 ```
 
-## Deletar post
+## Delete a post
 
 ```powershell
 python post.py delete-post --post-urn urn:li:share:7000000000000000000
 ```
 
-## Notas
+## Notes
 
-- Rode os comandos a partir da pasta da skill (o `.env` é lido ao lado do script).
-- Token expira em ~60 dias; refresh programático não é liberado, então renove com `auth.py`.
-- Não exponha o conteúdo do `.env` em respostas nem em commits.
+- Run the commands from the skill folder (the `.env` is read next to the script).
+- The token expires in ~60 days; programmatic refresh is not granted, so renew with `auth.py`.
+- Do not expose the contents of `.env` in answers or commits.
